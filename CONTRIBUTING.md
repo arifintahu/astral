@@ -91,7 +91,8 @@ git tag v1.2.0 && git push origin v1.2.0
 ```
 
 The Release workflow refuses a tag that disagrees with the files, builds binaries for Linux (amd64), Windows (amd64)
-and macOS (Apple Silicon), and publishes them with those notes. A tag with a suffix (`v1.2.0-rc.1`) is published as
+and macOS (Apple Silicon), and publishes them with those notes. It also pushes the Docker image to
+`ghcr.io/arifintahu/astral`, tagged with the version and, for a stable tag, `latest`. A tag with a suffix (`v1.2.0-rc.1`) is published as
 a pre-release, and only needs the files to be at the version it is a candidate for (1.2.0), so trying the workflow
 takes no version commit. A stable tag must match the files exactly. Delete a candidate's release and tag when done.
 

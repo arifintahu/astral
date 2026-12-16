@@ -1,7 +1,7 @@
 services:
   astral:
     build: .
-    image: astral:latest
+    image: ghcr.io/arifintahu/astral:latest
     container_name: astral
     restart: unless-stopped
     
@@ -47,7 +47,7 @@ services:
     command: >
       sh -c "export HOST_PROC=/host/proc &&
       export HOST_SYS=/host/sys &&
-      ./astral
+      astral
       --port $${ASTRAL_PORT:-8080}
       --retention $${ASTRAL_RETENTION:-7}
       --alert-cpu $${ASTRAL_ALERT_CPU:-90}
