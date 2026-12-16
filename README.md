@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/arifintahu/astral/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/arifintahu/astral/ci.yml?branch=main&style=flat-square&label=ci" alt="CI status"></a>
   <a href="https://github.com/arifintahu/astral/releases"><img src="https://img.shields.io/github/v/release/arifintahu/astral?style=flat-square&label=release" alt="Latest release"></a>
+  <a href="https://github.com/arifintahu/astral/pkgs/container/astral"><img src="https://img.shields.io/github/v/release/arifintahu/astral?style=flat-square&logo=docker&logoColor=white&label=docker&color=2496ED" alt="Docker image"></a>
   <a href="https://github.com/arifintahu/astral/stargazers"><img src="https://img.shields.io/github/stars/arifintahu/astral?style=flat-square" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License: MIT"></a>
 </p>
