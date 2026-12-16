@@ -31,7 +31,6 @@ RUN cargo build --release
 
 # Stage 3: Runtime
 FROM debian:bookworm-slim
-WORKDIR /app
 
 # Install runtime dependencies
 RUN apt-get update && apt-get install -y \
@@ -41,14 +40,15 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy the binary from the builder stage
-COPY --from=backend-builder /app/astral/target/release/astral .
+COPY --from=backend-builder /app/astral/target/release/astral /usr/local/bin/astral
 
-# Create a volume for the database
+# Astral writes astral.db to its working directory, so run it from the volume
 VOLUME /app/data
+WORKDIR /app/data
 
 # Expose the default port
 EXPOSE 8080
 
 # Set the entrypoint
 # Note: We use the array form to ensure signals are passed correctly
-CMD ["./astral"]
+CMD ["astral"]

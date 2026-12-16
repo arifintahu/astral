@@ -75,6 +75,21 @@ Pre-built binaries for Linux (amd64, glibc 2.35 or newer, so Ubuntu 22.04 and De
 
 For production environments, deploying via Docker ensures a consistent runtime and easy updates.
 
+Every release is published as a Docker image (linux/amd64) on the [GitHub Container Registry](https://github.com/arifintahu/astral/pkgs/container/astral): `ghcr.io/arifintahu/astral:latest`, or pin a version such as `ghcr.io/arifintahu/astral:1.3.0`.
+
+**With `docker run`:**
+```bash
+docker run -d --name astral --restart unless-stopped \
+  --pid host \
+  -p 127.0.0.1:8080:8080 \
+  -e ASTRAL_AUTH=youruser:yourpassword \
+  -v astral_data:/app/data \
+  ghcr.io/arifintahu/astral:latest
+```
+Other options go after the image name, starting with the binary: `... ghcr.io/arifintahu/astral:latest astral --retention 30 --alert-cpu 80`.
+
+**With Docker Compose:**
+
 The provided `docker-compose.yml` runs Astral with `pid: host` and read-only `/proc` and `/sys` mounts so it can see the host system, and binds the port to `127.0.0.1`.
 
 1.  **Set credentials via environment variable:**
@@ -85,8 +100,9 @@ The provided `docker-compose.yml` runs Astral with `pid: host` and read-only `/p
 
 2.  **Start the service:**
     ```bash
-    docker-compose up -d --build
+    docker compose pull && docker compose up -d
     ```
+    To build the image from your checkout instead, run `docker compose up -d --build`.
 
 3.  **Access the dashboard:**
     Open `http://127.0.0.1:8080`. To reach it from other machines, put a TLS-terminating reverse proxy in front — see [TLS](#tls) below.

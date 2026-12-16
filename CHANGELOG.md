@@ -4,6 +4,14 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- **Docker image:** every release is published to `ghcr.io/arifintahu/astral` (linux/amd64), tagged with its version and `latest`, so Astral installs with `docker run` or `docker compose pull`.
+
+### Fixed
+
+- **Docker keeps history across containers:** the image now runs from `/app/data`, so `astral.db` is written to the volume instead of the container's own filesystem.
+
 ## [1.2.0] - 2026-11-08
 
 ### Highlights

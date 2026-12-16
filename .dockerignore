@@ -1,0 +1,11 @@
+.git
+.github
+.claude
+target
+web/node_modules
+web/dist
+redesign
+*.db
+*.db-*
+*.log
+.env
