@@ -4,13 +4,24 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-16
+
+### Highlights
+
+- **Install with Docker:** every release is now published to `ghcr.io/arifintahu/astral` (linux/amd64), so Astral runs with one `docker run` or `docker compose pull`, no build needed. (#45)
+- **Docker keeps your history:** the database now lives on the volume, so historical metrics survive a container being recreated or upgraded. (#45)
+
 ### Added
 
-- **Docker image:** every release is published to `ghcr.io/arifintahu/astral` (linux/amd64), tagged with its version and `latest`, so Astral installs with `docker run` or `docker compose pull`.
+- **Docker image:** every release is published to `ghcr.io/arifintahu/astral` (linux/amd64), tagged with its version and `latest`, so Astral installs with `docker run` or `docker compose pull`. (#45)
+
+### Changed
+
+- **Dependencies:** Rust minor and patch updates (clap, serde, serde_json, rust-embed, sha2, uuid and others); the web toolchain moves to Svelte 5.59 and Vite 8.4; the Docker build uses Rust 1.100 and Node 26; CI uses `actions/setup-node` 7.2.0 and `action-gh-release` 3.0.5. (#34, #37, #40, #42, #43, #44)
 
 ### Fixed
 
-- **Docker keeps history across containers:** the image now runs from `/app/data`, so `astral.db` is written to the volume instead of the container's own filesystem.
+- **Docker keeps history across containers:** the image now runs from `/app/data`, so `astral.db` is written to the volume instead of the container's own filesystem. (#45)
 
 ## [1.2.0] - 2026-11-08
 
@@ -117,7 +128,8 @@ First stable release.
 - A benchmark script and a size-optimised release build: about 7 MB, ready in about 1.5 ms. (#4)
 - The MIT license.
 
-[Unreleased]: https://github.com/arifintahu/astral/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/arifintahu/astral/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/arifintahu/astral/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/arifintahu/astral/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/arifintahu/astral/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/arifintahu/astral/compare/v1.0.0...v1.1.0
